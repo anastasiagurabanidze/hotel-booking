@@ -1,0 +1,15 @@
+<section class="hero">
+  <h1>Find Your Next Stay</h1>
+  <p>Simple hotel search and instant booking inspired by EasySet24.</p>
+  <a routerLink="/hotels" class="btn">Browse All Hotels</a>
+</section>
+
+<h2>Featured Hotels</h2>
+<div class="grid">
+  <div class="card" *ngFor="let hotel of featuredHotels">
+    <img [src]="hotel.image" [alt]="hotel.name" />
+    <h3>{{ hotel.name }}</h3>
+    <p>{{ hotel.city }} • ${{ hotel.pricePerNight }} / night</p>
+    <a [routerLink]="['/hotels', hotel.id]">View Details</a>
+  </div>
+</div>

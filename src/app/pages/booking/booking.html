@@ -1,0 +1,44 @@
+<h2>Book a Stay</h2>
+
+<form [formGroup]="bookingForm" (ngSubmit)="onSubmit()" class="form-box">
+  <label>
+    Hotel:
+    <select formControlName="hotelId">
+      <option *ngFor="let h of hotels" [value]="h.id">
+        {{ h.name }} (${{ h.pricePerNight }}/night)
+      </option>
+    </select>
+  </label>
+
+  <label>
+    Your Name:
+    <input type="text" formControlName="guestName" placeholder="Enter full name" />
+  </label>
+  <small class="error" *ngIf="bookingForm.get('guestName')?.touched && bookingForm.get('guestName')?.invalid">
+    Please enter at least 2 characters.
+  </small>
+
+  <label>
+    Nights:
+    <input type="number" formControlName="nights" min="1" max="30" />
+  </label>
+  <small class="error" *ngIf="bookingForm.get('nights')?.touched && bookingForm.get('nights')?.invalid">
+    Enter between 1 and 30 nights.
+  </small>
+
+  <p class="total"><strong>Total Price:</strong> ${{ totalPrice }}</p>
+
+  <button type="submit">Confirm Booking</button>
+</form>
+
+<p class="success" *ngIf="confirmationMessage">{{ confirmationMessage }}</p>
+
+<h3>Your Bookings</h3>
+<ul *ngIf="bookingService.getBookings().length > 0; else noBookings">
+  <li *ngFor="let b of bookingService.getBookings()">
+    {{ b.guestName }} — {{ b.hotelName }} ({{ b.nights }} nights) — <strong>${{ b.totalPrice }}</strong>
+  </li>
+</ul>
+<ng-template #noBookings>
+  <p>No bookings yet.</p>
+</ng-template>

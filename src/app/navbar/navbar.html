@@ -1,0 +1,11 @@
+<nav class="navbar">
+  <a routerLink="/" class="brand">EasySet24</a>
+  <div class="links">
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a>
+    <a routerLink="/hotels" routerLinkActive="active">Hotels</a>
+    <a routerLink="/booking" routerLinkActive="active">Booking</a>
+    <a routerLink="/login" routerLinkActive="active" *ngIf="!auth.isLoggedIn()">Login</a>
+    <span class="user-email" *ngIf="auth.isLoggedIn()">{{ auth.getUserEmail() }}</span>
+    <button class="logout-btn" *ngIf="auth.isLoggedIn()" (click)="auth.logout()">Logout</button>
+  </div>
+</nav>

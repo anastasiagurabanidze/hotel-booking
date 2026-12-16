@@ -1,0 +1,15 @@
+.detail-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 12px;
+}
+
+.detail-actions a:not(.btn) {
+  text-decoration: none;
+  margin-top: 8px;
+}
+
+.detail-actions a:not(.btn):hover {
+  text-decoration: underline;
+}

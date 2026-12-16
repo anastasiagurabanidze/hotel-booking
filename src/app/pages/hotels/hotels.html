@@ -1,0 +1,31 @@
+<h2>Hotels</h2>
+
+<div class="filters">
+  <input type="text" placeholder="Search hotel or city..." [(ngModel)]="searchText" />
+  <select [(ngModel)]="selectedCity">
+    <option value="All">All Cities</option>
+    <option value="Tbilisi">Tbilisi</option>
+    <option value="Batumi">Batumi</option>
+    <option value="Gudauri">Gudauri</option>
+  </select>
+</div>
+
+<div class="grid" *ngIf="filteredHotels.length > 0; else noHotels">
+  <div class="card" *ngFor="let hotel of filteredHotels">
+    <img [src]="hotel.image" [alt]="hotel.name" />
+    <h3>{{ hotel.name }}</h3>
+    <p>{{ hotel.city }} • ★ {{ hotel.rating }}</p>
+    <p><strong>${{ hotel.pricePerNight }}</strong> / night</p>
+    <span class="badge" [ngClass]="hotel.available ? 'available' : 'unavailable'">
+      {{ hotel.available ? 'Available' : 'Booked Out' }}
+    </span>
+    <div class="actions">
+      <a [routerLink]="['/hotels', hotel.id]">Details</a>
+      <a [routerLink]="['/booking']" [queryParams]="{ hotelId: hotel.id }">Book Now</a>
+    </div>
+  </div>
+</div>
+
+<ng-template #noHotels>
+  <p>No hotels match your filter.</p>
+</ng-template>

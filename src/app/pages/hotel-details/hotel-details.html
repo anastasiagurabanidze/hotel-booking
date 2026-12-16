@@ -1,0 +1,17 @@
+<div *ngIf="hotel; else notFound">
+  <img [src]="hotel.image" [alt]="hotel.name" class="detail-img" />
+  <h2>{{ hotel.name }}</h2>
+  <p><strong>City:</strong> {{ hotel.city }}</p>
+  <p><strong>Rating:</strong> ★ {{ hotel.rating }}</p>
+  <p><strong>Price:</strong> ${{ hotel.pricePerNight }} per night</p>
+  <p>{{ hotel.description }}</p>
+  <div class="detail-actions">
+    <a [routerLink]="['/booking']" [queryParams]="{ hotelId: hotel.id }" class="btn">Book This Hotel</a>
+    <a routerLink="/hotels">Back to Hotels</a>
+  </div>
+</div>
+
+<ng-template #notFound>
+  <p>Hotel not found.</p>
+  <a routerLink="/hotels">Back to Hotels</a>
+</ng-template>
