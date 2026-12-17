@@ -8,6 +8,11 @@
     <option value="Batumi">Batumi</option>
     <option value="Gudauri">Gudauri</option>
   </select>
+  <select [(ngModel)]="sortBy">
+    <option value="default">Sort: Default</option>
+    <option value="price-asc">Price: Low to High</option>
+    <option value="price-desc">Price: High to Low</option>
+  </select>
 </div>
 
 <div class="grid" *ngIf="filteredHotels.length > 0; else noHotels">
