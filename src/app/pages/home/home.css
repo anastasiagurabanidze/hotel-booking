@@ -1,0 +1,31 @@
+.card {
+  display: flex;
+  flex-direction: column;
+}
+
+.card a[routerLink],
+.card a {
+  display: inline-block;
+  align-self: flex-start;
+  margin-top: auto;
+  padding: 8px 14px;
+  background-color: #07689f;
+  color: #ffffff;
+  text-decoration: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.card a[routerLink]:hover,
+.card a:hover {
+  background-color: #05527e;
+  color: #ffffff;
+}
+
+.card-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 12px;
+}

@@ -1,0 +1,116 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: #ffffff;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+  max-width: 640px;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-weight: 600;
+}
+
+input,
+select {
+  padding: 8px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+button {
+  padding: 8px 14px;
+  background: #07689f;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  background: #05527e;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.selected-hotel-box {
+  padding: 10px 12px;
+  background: #f0f9ff;
+  border: 1px solid #07689f;
+  border-radius: 6px;
+}
+
+.auth-notice {
+  background: #f0f9ff;
+  border: 1px solid #07689f;
+  border-radius: 8px;
+  padding: 20px;
+  margin-top: 16px;
+}
+
+.auth-notice .btn {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 8px 16px;
+  background: #07689f;
+  color: #ffffff;
+  text-decoration: none;
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+.btn-row,
+.booking-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.secondary-btn {
+  background: #ffffff;
+  color: #07689f;
+  border: 1px solid #07689f;
+}
+
+.secondary-btn:hover:not(:disabled) {
+  background: #e6f3fa;
+}
+
+.booking-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.unbook-btn {
+  background: #dc2626;
+  color: #ffffff;
+}
+
+.unbook-btn:hover:not(:disabled) {
+  background: #b91c1c;
+}
+
+.error {
+  color: #dc2626;
+  font-weight: 600;
+  margin: 0;
+}
+
+.success {
+  color: #16a34a;
+  font-weight: 600;
+}

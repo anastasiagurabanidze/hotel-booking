@@ -1,0 +1,27 @@
+.grid .card .actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.grid .card .actions a {
+  padding: 7px 14px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  color: #07689f;
+  border: 1px solid #07689f;
+  background: #ffffff;
+}
+
+.grid .card .actions a:last-child {
+  background: #07689f;
+  color: #ffffff;
+}
+
+.grid .card .actions a:hover {
+  background: #05527e;
+  border-color: #05527e;
+  color: #ffffff;
+}

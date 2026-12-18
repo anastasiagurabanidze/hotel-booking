@@ -1,44 +1,103 @@
-<h2>Book a Stay</h2>
+<h1>Book a Stay</h1>
 
-<form [formGroup]="bookingForm" (ngSubmit)="onSubmit()" class="form-box">
-  <label>
+<div *ngIf="!auth.isLoggedIn()" class="auth-notice">
+  <p>You need to be logged in to book a hotel.</p>
+  <a routerLink="/login" class="btn">Log In to Book</a>
+</div>
+
+<form *ngIf="auth.isLoggedIn()" [formGroup]="form" (ngSubmit)="submit()" class="card">
+  <div *ngIf="lockedHotel && selectedHotel" class="selected-hotel-box">
+    <strong>Hotel:</strong> {{ selectedHotel.name }} — ★ {{ selectedHotel.rating }} (${{ selectedHotel.pricePerNight }}/night)
+    <span *ngIf="!selectedHotel.available" class="error"> — Booked Out</span>
+  </div>
+
+  <label *ngIf="!lockedHotel">
     Hotel:
     <select formControlName="hotelId">
       <option *ngFor="let h of hotels" [value]="h.id">
-        {{ h.name }} (${{ h.pricePerNight }}/night)
+        {{ h.name }} — ★ {{ h.rating }} (${{ h.pricePerNight }}/night){{ !h.available ? ' — Booked Out' : '' }}
       </option>
     </select>
   </label>
 
+  <p *ngIf="selectedHotel && !selectedHotel.available" class="error">
+    No free rooms available at {{ selectedHotel.name }}.
+  </p>
+
   <label>
     Your Name:
-    <input type="text" formControlName="guestName" placeholder="Enter full name" />
+    <input
+      type="text"
+      formControlName="guestName"
+      placeholder="Letters only"
+      (input)="onNameInput($event)"
+    />
   </label>
-  <small class="error" *ngIf="bookingForm.get('guestName')?.touched && bookingForm.get('guestName')?.invalid">
-    Please enter at least 2 characters.
-  </small>
+  <p *ngIf="form.controls.guestName.touched && form.controls.guestName.invalid" class="error">
+    Name must contain letters only.
+  </p>
 
   <label>
     Nights:
-    <input type="number" formControlName="nights" min="1" max="30" />
+    <input type="number" formControlName="nights" min="1" />
   </label>
-  <small class="error" *ngIf="bookingForm.get('nights')?.touched && bookingForm.get('nights')?.invalid">
-    Enter between 1 and 30 nights.
-  </small>
 
-  <p class="total"><strong>Total Price:</strong> ${{ totalPrice }}</p>
+  <label>
+    Guests (1–6):
+    <select formControlName="guests">
+      <option *ngFor="let n of guestOptions" [value]="n">{{ n }}</option>
+    </select>
+  </label>
 
-  <button type="submit">Confirm Booking</button>
+  <p>
+    <strong>Total Price:</strong> ${{ totalPrice }}
+    <span *ngIf="extraGuestFee > 0"> (includes +${{ extraGuestFee }}/night for extra guests)</span>
+  </p>
+
+  <div class="btn-row">
+    <button
+      type="submit"
+      [disabled]="isConfirmed || (selectedHotel && !selectedHotel.available)"
+    >
+      {{
+        selectedHotel && !selectedHotel.available
+          ? 'No Rooms Available'
+          : isConfirmed
+            ? 'Confirmed'
+            : 'Confirm Booking'
+      }}
+    </button>
+
+    <button
+      *ngIf="isConfirmed"
+      type="button"
+      class="secondary-btn"
+      (click)="addMore()"
+    >
+      Add More
+    </button>
+  </div>
 </form>
 
-<p class="success" *ngIf="confirmationMessage">{{ confirmationMessage }}</p>
+<p *ngIf="message" class="success">{{ message }}</p>
+<p *ngIf="errorMsg" class="error">{{ errorMsg }}</p>
 
-<h3>Your Bookings</h3>
-<ul *ngIf="bookingService.getBookings().length > 0; else noBookings">
-  <li *ngFor="let b of bookingService.getBookings()">
-    {{ b.guestName }} — {{ b.hotelName }} ({{ b.nights }} nights) — <strong>${{ b.totalPrice }}</strong>
-  </li>
-</ul>
-<ng-template #noBookings>
-  <p>No bookings yet.</p>
-</ng-template>
+<div *ngIf="auth.isLoggedIn()">
+  <h2>Your Bookings</h2>
+  <ul *ngIf="userBookings.length > 0; else noBookings">
+    <li *ngFor="let b of userBookings" class="booking-item">
+      <span>
+        {{ b.guestName }} — {{ b.hotelName }} ({{ b.nights }} {{ b.nights === 1 ? 'night' : 'nights' }}, {{ b.guests }} {{ b.guests === 1 ? 'guest' : 'guests' }}) — <strong>${{ b.totalPrice }}</strong>
+      </span>
+      <div class="booking-actions">
+        <button type="button" class="secondary-btn" (click)="addNight(b.id)">+1 Night</button>
+        <button type="button" class="secondary-btn" [disabled]="b.guests <= 1" (click)="updateGuests(b.id, -1)">- Guest</button>
+        <button type="button" class="secondary-btn" [disabled]="b.guests >= 6" (click)="updateGuests(b.id, 1)">+ Guest</button>
+        <button type="button" class="unbook-btn" (click)="cancelBooking(b.id)">Unbook</button>
+      </div>
+    </li>
+  </ul>
+  <ng-template #noBookings>
+    <p>No bookings yet for your account.</p>
+  </ng-template>
+</div>
