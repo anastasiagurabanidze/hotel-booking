@@ -170,3 +170,16 @@ input, select {
 .detail-actions a:not(.btn):hover {
   text-decoration: underline;
 }
+
+.card {
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 14px rgba(7, 104, 159, 0.12);
+}
+
+.btn:hover, button:hover {
+  background: #05527e;
+}
